@@ -1,0 +1,7 @@
+These are just some useful links/info for using traffic control
+
+# Traffic Ops
+For making api calls to Traffic Ops
+http://trafficcontrol.apache.org/docs/latest/development/traffic_ops.html#using-api-endpoints
+
+It is possible that Postgre Sql isn't set up to accept connections from `localhost` so in some config files (notibly `app/conf/production/database.conf`)
