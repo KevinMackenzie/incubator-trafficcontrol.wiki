@@ -15,3 +15,6 @@ Foreign-key constraints:
     "config_diffs_server_id_fkey" FOREIGN KEY (server_id) REFERENCES server(id) ON UPDATE CASCADE ON DELETE CASCADE
             
 </pre>
+
+This was the resource I used to make this design:
+https://stackoverflow.com/questions/9789736/how-to-implement-a-many-to-many-relationship-in-postgresql/9790225#9790225
