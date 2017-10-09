@@ -1,21 +1,17 @@
-As part of the Traffic Ops extension, there is some new information in the PostgreSQL database.  First, there is a new type, called `config_lines_diffs`, which is defined to contain the name of the config file, an array of lines in the database, but not in the local, and an array of lines in the local, but not in the database.
+As part of the Traffic Ops extension, there is some new information in the PostgreSQL database.  After looking up how these kinds of many-to-many relationships work in PostgreSQL, I figured out that a good table would be one of configuration differences entries, each referencing the `server_id` of which server it came from, and the `config_name` of the file name the report is from. 
 
-<pre>                   Composite type "public.config_lines_diffs"
-    Column    |            Type             | Modifiers | Storage  | Description
---------------+-----------------------------+-----------+----------+-------------
- name         | text                        |           | extended |
- db_lines     | text[]                      |           | extended |
- local_lines  | text[]                      |           | extended |
- last_checked | timestamp without time zone |           | plain    |
-</pre>
-
-There is a new table to hold this information, which is indexed by server ID.  I don't know if this is the best option, however.  Each element in the array of `config_lines_diffs` is for each config file used.
-
-<pre>                               Table "public.config_diffs"
-    Column    |         Type         | Modifiers | Storage  | Stats target | Description
---------------+----------------------+-----------+----------+--------------+-------------
- server_id    | bigint               | not null  | plain    |              |
- config_diffs | config_lines_diffs[] |           | extended |              |
+<pre>                                          Table "public.config_diffs"
+    Column    |            Type             |                            Modifiers
+--------------+-----------------------------+------------------------------------------------------------------
+ config_id    | integer                     | not null default nextval('config_diffs_config_id_seq'::regclass)
+ server_id    | integer                     |
+ config_name  | text                        | not null
+ db_lines     | text[]                      |
+ local_lines  | text[]                      |
+ last_checked | timestamp without time zone | not null
 Indexes:
-    "config_diffs_pkey" PRIMARY KEY, btree (server_id)
+    "config_diffs_pkey" PRIMARY KEY, btree (config_id)
+Foreign-key constraints:
+    "config_diffs_server_id_fkey" FOREIGN KEY (server_id) REFERENCES server(id) ON UPDATE CASCADE ON DELETE CASCADE
+            
 </pre>
