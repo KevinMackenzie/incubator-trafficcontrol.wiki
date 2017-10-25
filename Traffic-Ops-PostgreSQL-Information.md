@@ -3,8 +3,8 @@ As part of the Traffic Ops extension, there is some new information in the Postg
 <pre>                                                                 Table "public.config_diffs"
        Column       |            Type             |                            Modifiers                             | Storage  | Stats target | Description
 --------------------+-----------------------------+------------------------------------------------------------------+----------+--------------+-------------
- config_id          | integer                     | not null default nextval('config_diffs_config_id_seq'::regclass) | plain    |              |
- server_id          | integer                     |                                                                  | plain    |              |
+ config_id          | bigint                      | not null default nextval('config_diffs_config_id_seq'::regclass) | plain    |              |
+ server_id          | bigint                      | not null                                                         | plain    |              |
  config_name        | text                        | not null                                                         | extended |              |
  db_lines_missing   | text[]                      |                                                                  | extended |              |
  disk_lines_missing | text[]                      |                                                                  | extended |              |
@@ -13,7 +13,7 @@ Indexes:
     "config_diffs_pkey" PRIMARY KEY, btree (config_id)
 Foreign-key constraints:
     "config_diffs_server_id_fkey" FOREIGN KEY (server_id) REFERENCES server(id) ON UPDATE CASCADE ON DELETE CASCADE
- 
+
 </pre>
 
 This was the resource I used to make this design:
