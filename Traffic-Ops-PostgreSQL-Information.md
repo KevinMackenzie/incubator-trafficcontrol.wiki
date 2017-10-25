@@ -13,8 +13,6 @@ Indexes:
     "config_diffs_pkey" PRIMARY KEY, btree (config_id)
 Foreign-key constraints:
     "config_diffs_server_id_fkey" FOREIGN KEY (server_id) REFERENCES server(id) ON UPDATE CASCADE ON DELETE CASCADE
-eign-key constraints:
-    "config_diffs_server_id_fkey" FOREIGN KEY (server_id) REFERENCES server(id) ON UPDATE CASCADE ON DELETE CASCADE
  
 </pre>
 
